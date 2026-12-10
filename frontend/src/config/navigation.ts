@@ -1,11 +1,9 @@
 import type React from 'react'
 import {
-  AlertTriangle,
   Ban,
   BarChart3,
   Bell,
   BellOff,
-  BookOpen,
   CreditCard,
   Database,
   FileText,
@@ -21,10 +19,8 @@ import {
   LogIn,
   Mail,
   MapPin,
-  Megaphone,
   MessageCircle,
   MessageSquare,
-  MessageSquarePlus,
   Package,
   PackageCheck,
   PackageSearch,
@@ -36,12 +32,10 @@ import {
   ShoppingCart,
   Star,
   Store,
-  Tags,
   Ticket,
   Timer,
   UserCog,
   Users,
-  Wallet,
 } from 'lucide-react'
 
 export interface NavItem {
@@ -118,20 +112,6 @@ export const mainNavItems: NavEntry[] = [
       { key: 'product-publish-logs', icon: ScrollText, label: '发布日志', path: '/product-publish/logs' },
     ],
   },
-  {
-    key: 'product-monitor',
-    icon: PackageSearch,
-    label: '商品监控',
-    children: [
-      { key: 'product-monitor-overview', icon: LayoutDashboard, label: '监控总览', path: '/product-monitor/overview' },
-      { key: 'product-monitor-categories', icon: Tags, label: '监控分类', path: '/product-monitor/categories' },
-      { key: 'product-monitor-listing', icon: PackageSearch, label: '商品监控', path: '/product-monitor/listing' },
-      { key: 'product-monitor-logs', icon: ScrollText, label: '监控日志', path: '/product-monitor/logs' },
-      { key: 'product-monitor-items', icon: Package, label: '采集商品', path: '/product-monitor/items' },
-      { key: 'product-monitor-order-fallback', icon: ShoppingCart, label: '下单账号', path: '/product-monitor/order-fallback-accounts' },
-      { key: 'product-monitor-collect-fallback', icon: Users, label: '采集账号', path: '/product-monitor/collect-fallback-accounts' },
-    ],
-  },
   { key: 'keywords', icon: MessageSquare, label: '自动回复', path: '/keywords' },
   { key: 'message-logs', icon: ScrollText, label: '消息日志', path: '/message-logs' },
   { key: 'risk-logs', icon: Shield, label: '风控日志', path: '/risk-logs' },
@@ -170,27 +150,10 @@ export const adminNavItems: NavEntry[] = [
     ],
   },
   { key: 'admin-scheduled-tasks', icon: Timer, label: '定时任务', path: '/admin/scheduled-tasks', adminOnly: true },
-  { key: 'admin-announcements', icon: Megaphone, label: '公告管理', path: '/admin/announcements', adminOnly: true },
-  {
-    key: 'admin-advertising',
-    icon: Image,
-    label: '广告&通告',
-    adminOnly: true,
-    children: [
-      { key: 'admin-ad-manage', icon: Image, label: '广告管理', path: '/admin/ad-manage', adminOnly: true },
-      { key: 'admin-popup-announcements', icon: Megaphone, label: '弹窗公告', path: '/admin/popup-announcements', adminOnly: true },
-      { key: 'admin-site-messages', icon: Mail, label: '站内信', path: '/admin/site-messages', adminOnly: true },
-    ],
-  },
-  { key: 'admin-fund-flows', icon: Wallet, label: '资金流水', path: '/admin/fund-flows', adminOnly: true },
   { key: 'admin-payment-orders', icon: CreditCard, label: '付款订单', path: '/admin/payment-orders', adminOnly: true },
 ]
 
 export const bottomNavItems: NavItem[] = [
-  { key: 'tutorial', icon: BookOpen, label: '使用教程', path: '/tutorial' },
-  { key: 'feedback', icon: MessageSquarePlus, label: '意见反馈', path: '/feedback' },
-  { key: 'ad-apply', icon: Image, label: '广告申请', path: '/ad-apply' },
-  { key: 'disclaimer', icon: AlertTriangle, label: '免责声明', path: '/disclaimer' },
   { key: 'about', icon: Info, label: '关于', path: '/about' },
 ]
 
