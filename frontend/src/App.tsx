@@ -22,7 +22,6 @@ import { GetSourceCode } from '@/pages/auth/GetSourceCode'
 
 // 页面组件懒加载，按需加载提升首屏速度
 const Dashboard = React.lazy(() => import('@/pages/dashboard/Dashboard').then(m => ({ default: m.Dashboard })))
-const Home = React.lazy(() => import('@/pages/home/Home').then(m => ({ default: m.Home })))
 const SelfUnblock = React.lazy(() => import('@/pages/home/SelfUnblock').then(m => ({ default: m.SelfUnblock })))
 const OnlineInstall = React.lazy(() => import('@/pages/online-install/OnlineInstall').then(m => ({ default: m.OnlineInstall })))
 const DataOverview = React.lazy(() => import('@/pages/data_analysis/DataOverview').then(m => ({ default: m.DataOverview })))
@@ -32,18 +31,10 @@ const Orders = React.lazy(() => import('@/pages/orders/Orders').then(m => ({ def
 const Keywords = React.lazy(() => import('@/pages/keywords/Keywords').then(m => ({ default: m.Keywords })))
 const About = React.lazy(() => import('@/pages/about/About').then(m => ({ default: m.About })))
 const PublicAbout = React.lazy(() => import('@/pages/about/PublicAbout').then(m => ({ default: m.PublicAbout })))
-const Disclaimer = React.lazy(() => import('@/pages/disclaimer/Disclaimer').then(m => ({ default: m.Disclaimer })))
 const NotificationChannels = React.lazy(() => import('@/pages/notifications/NotificationChannels').then(m => ({ default: m.NotificationChannels })))
 const MessageNotifications = React.lazy(() => import('@/pages/notifications/MessageNotifications').then(m => ({ default: m.MessageNotifications })))
 const Settings = React.lazy(() => import('@/pages/settings/Settings').then(m => ({ default: m.Settings })))
 const MessageFilters = React.lazy(() => import('@/pages/messageFilters/MessageFilters').then(m => ({ default: m.MessageFilters })))
-const Feedback = React.lazy(() => import('@/pages/feedback/Feedback'))
-const Announcements = React.lazy(() => import('@/pages/announcements/Announcements').then(m => ({ default: m.Announcements })))
-const PopupAnnouncements = React.lazy(() => import('@/pages/announcements/PopupAnnouncements').then(m => ({ default: m.PopupAnnouncements })))
-const SiteMessages = React.lazy(() => import('@/pages/site_messages/SiteMessages').then(m => ({ default: m.SiteMessages })))
-const AdManage = React.lazy(() => import('@/pages/advertisements/AdManage'))
-const AdApply = React.lazy(() => import('@/pages/advertisements/AdApply'))
-const Tutorial = React.lazy(() => import('@/pages/tutorial/Tutorial').then(m => ({ default: m.Tutorial })))
 const ItemSearch = React.lazy(() => import('@/pages/search/ItemSearch').then(m => ({ default: m.ItemSearch })))
 const GoofishCompass = React.lazy(() => import('@/pages/compass/GoofishCompass').then(m => ({ default: m.GoofishCompass })))
 const GoofishScheduledCrawler = React.lazy(() => import('@/pages/crawler/GoofishScheduledCrawler').then(m => ({ default: m.GoofishScheduledCrawler })))
@@ -53,7 +44,6 @@ const Blacklist = React.lazy(() => import('@/pages/blacklist/Blacklist'))
 const SupplyManagement = React.lazy(() => import('@/pages/distribution/SupplyManagement').then(m => ({ default: m.SupplyManagement })))
 const DockedProducts = React.lazy(() => import('@/pages/distribution/DockedProducts').then(m => ({ default: m.DockedProducts })))
 const DealerManagement = React.lazy(() => import('@/pages/distribution/DealerManagement').then(m => ({ default: m.DealerManagement })))
-const FundFlows = React.lazy(() => import('@/pages/distribution/FundFlows').then(m => ({ default: m.FundFlows })))
 const SubDealerManagement = React.lazy(() => import('@/pages/distribution/SubDealerManagement').then(m => ({ default: m.SubDealerManagement })))
 const SourceManagement = React.lazy(() => import('@/pages/distribution/SourceManagement').then(m => ({ default: m.SourceManagement })))
 const AgentOrders = React.lazy(() => import('@/pages/distribution/AgentOrders').then(m => ({ default: m.AgentOrders })))
@@ -73,13 +63,6 @@ const BatchPublish = React.lazy(() => import('@/pages/product-publish/BatchPubli
 const ScheduledPublishRules = React.lazy(() => import('@/pages/product-publish/ScheduledPublishRules').then(m => ({ default: m.ScheduledPublishRules })))
 const PublishAddresses = React.lazy(() => import('@/pages/product-publish/PublishAddresses').then(m => ({ default: m.PublishAddresses })))
 const PublishLogs = React.lazy(() => import('@/pages/product-publish/PublishLogs').then(m => ({ default: m.PublishLogs })))
-const ListingMonitor = React.lazy(() => import('@/pages/product-monitor/ListingMonitor').then(m => ({ default: m.ListingMonitor })))
-const MonitorOverview = React.lazy(() => import('@/pages/product-monitor/MonitorOverview').then(m => ({ default: m.MonitorOverview })))
-const MonitorCategory = React.lazy(() => import('@/pages/product-monitor/MonitorCategory').then(m => ({ default: m.MonitorCategory })))
-const MonitorLogs = React.lazy(() => import('@/pages/product-monitor/MonitorLogs').then(m => ({ default: m.MonitorLogs })))
-const MonitorItems = React.lazy(() => import('@/pages/product-monitor/MonitorItems').then(m => ({ default: m.MonitorItems })))
-const OrderFallbackAccount = React.lazy(() => import('@/pages/product-monitor/OrderFallbackAccount').then(m => ({ default: m.OrderFallbackAccount })))
-const CollectFallbackAccount = React.lazy(() => import('@/pages/product-monitor/CollectFallbackAccount').then(m => ({ default: m.CollectFallbackAccount })))
 
 // 管理员页面懒加载
 const Users = React.lazy(() => import('@/pages/admin/Users').then(m => ({ default: m.Users })))
@@ -327,7 +310,7 @@ function App() {
       <Suspense fallback={<PageLoading />}>
         <Routes>
           {/* Public routes */}
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/self-unblock" element={<SelfUnblock />} />
           <Route path="/online-install" element={<OnlineInstall />} />
           <Route path="/login" element={<Login />} />
@@ -366,8 +349,6 @@ function App() {
             <Route path="online-chat-new" element={<></>} />
             <Route path="notification-channels" element={<NotificationChannels />} />
             <Route path="message-notifications" element={<MessageNotifications />} />
-            <Route path="feedback" element={<Feedback />} />
-            <Route path="ad-apply" element={<AdApply />} />
             <Route path="item-search" element={<ItemSearch />} />
             <Route path="goofish-compass" element={<GoofishCompass />} />
             <Route path="goofish-scheduled-crawler" element={<GoofishScheduledCrawler />} />
@@ -377,7 +358,6 @@ function App() {
             <Route path="distribution/docked" element={<DockedProducts />} />
             <Route path="distribution/dealers" element={<DealerManagement />} />
             <Route path="distribution/sub-dealers" element={<SubDealerManagement />} />
-            <Route path="admin/fund-flows" element={<FundFlows />} />
             <Route path="distribution/sources" element={<SourceManagement />} />
             <Route path="distribution/agent-orders" element={<AgentOrders />} />
             {/* 商品发布 */}
@@ -387,22 +367,12 @@ function App() {
             <Route path="product-publish/scheduled" element={<ScheduledPublishRules />} />
             <Route path="product-publish/addresses" element={<PublishAddresses />} />
             <Route path="product-publish/logs" element={<PublishLogs />} />
-            {/* 商品监控 */}
-            <Route path="product-monitor/overview" element={<MonitorOverview />} />
-            <Route path="product-monitor/categories" element={<MonitorCategory />} />
-            <Route path="product-monitor/listing" element={<ListingMonitor />} />
-            <Route path="product-monitor/logs" element={<MonitorLogs />} />
-            <Route path="product-monitor/items" element={<MonitorItems />} />
-            <Route path="product-monitor/order-fallback-accounts" element={<OrderFallbackAccount />} />
-            <Route path="product-monitor/collect-fallback-accounts" element={<CollectFallbackAccount />} />
             <Route path="personal-settings" element={<PersonalSettings />} />
             <Route path="blacklist" element={<Blacklist />} />
             <Route path="settings" element={<Settings />} />
             {/* 共享多人扫码登录管理端 */}
             <Route path="shared-scan" element={<Navigate to="/accounts/shared-scan" replace />} />
-            <Route path="disclaimer" element={<Disclaimer />} />
             <Route path="about" element={<About />} />
-            <Route path="tutorial" element={<Tutorial />} />
 
             {/* Admin routes */}
             <Route path="admin/users" element={<Users />} />
@@ -436,10 +406,6 @@ function App() {
             <Route path="admin/red-flower-batches" element={<RedFlowerBatches />} />
             <Route path="admin/red-flower-batches/:batchId" element={<RedFlowerBatchDetailPage />} />
             <Route path="admin/scheduled-tasks" element={<ScheduledTasks />} />
-            <Route path="admin/announcements" element={<Announcements />} />
-            <Route path="admin/ad-manage" element={<AdManage />} />
-            <Route path="admin/popup-announcements" element={<PopupAnnouncements />} />
-            <Route path="admin/site-messages" element={<SiteMessages />} />
           </Route>
 
           {/* Catch all */}
