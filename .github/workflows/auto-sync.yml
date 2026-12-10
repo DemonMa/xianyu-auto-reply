@@ -1,0 +1,52 @@
+name: 自动同步上游（保留裁剪）
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: 合并上游更新并重新应用裁剪
+        shell: bash
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/zhinianboke/xianyu-auto-reply.git || true
+          git fetch upstream
+
+          # Actions 的 run 默认带 -e，merge 冲突会让步骤直接失败，先用 || true 兜住
+          git merge -X ours --no-edit upstream/main || true
+
+          # 只在真的停在冲突状态时保留本仓库一侧，避免覆盖正常合并进来的上游更新
+          if [ -f .git/MERGE_HEAD ]; then
+            git checkout --ours -- . 2>/dev/null || true
+            git add -A
+          fi
+
+          # 每次同步都强制重新应用裁剪，防止上游把已删文件带回来
+          git rm -r --ignore-unmatch \
+            "推荐云服务器CDN-www.hsykj.com.url" \
+            "frontend/src/pages/home/Home.tsx" \
+            "frontend/src/pages/home/HomeContacts.tsx" \
+            "frontend/src/components/common/PopupAnnouncementModal.tsx" || true
+          git add -A
+
+          # merge 冲突要完成合并提交；无冲突时只在有暂存改动时提交
+          if [ -f .git/MERGE_HEAD ]; then
+            git commit --no-edit -m "自动同步上游更新 + 保持本地裁剪"
+          elif ! git diff --cached --quiet; then
+            git commit -m "保持本地裁剪"
+          fi
+
+          # merge 产生的提交也只存在于本地 HEAD，必须无条件推送
+          git push origin HEAD
