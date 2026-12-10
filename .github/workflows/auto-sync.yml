@@ -62,21 +62,6 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 推送裁剪源码到 Gitee 镜像仓库
-        if: github.event_name == 'workflow_dispatch' || steps.sync.outputs.changed == 'true'
-        env:
-          GITEE_USER: ${{ secrets.GITEE_USER }}
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-          GITEE_REPO: ${{ secrets.GITEE_REPO || github.event.repository.name }}
-        shell: bash
-        run: |
-          : "${GITEE_USER:?缺少 Secrets: GITEE_USER}"
-          : "${GITEE_TOKEN:?缺少 Secrets: GITEE_TOKEN}"
-          : "${GITEE_REPO:?缺少 Secrets: GITEE_REPO}"
-
-          # Gitee 作为镜像：先强制对齐到 GitHub 的 main，避免与手工上传的初始提交分叉
-          git push --force "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_USER}/${GITEE_REPO}.git" HEAD:main
-
       - name: 设置 Docker Buildx
         if: github.event_name == 'workflow_dispatch' || steps.sync.outputs.changed == 'true'
         uses: docker/setup-buildx-action@v3
@@ -132,3 +117,20 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/xianyu-frontend:main
             ghcr.io/${{ github.repository_owner }}/xianyu-frontend:latest
+
+      # Gitee 源码镜像放到最后，且允许失败：跨境推 196M 源码耗时长，
+      # 不能让它堵住镜像构建。脚本已在 Gitee 上，源码镜像失败不影响服务器部署。
+      - name: 推送裁剪源码到 Gitee（允许失败）
+        if: github.event_name == 'workflow_dispatch' || steps.sync.outputs.changed == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GITEE_USER: ${{ secrets.GITEE_USER }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_REPO: ${{ secrets.GITEE_REPO || github.event.repository.name }}
+        shell: bash
+        run: |
+          : "${GITEE_USER:?缺少 Secrets: GITEE_USER}"
+          : "${GITEE_TOKEN:?缺少 Secrets: GITEE_TOKEN}"
+          : "${GITEE_REPO:?缺少 Secrets: GITEE_REPO}"
+          git push --force "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_USER}/${GITEE_REPO}.git" HEAD:main
