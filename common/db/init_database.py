@@ -32,6 +32,8 @@ from common.db.site_message_template_schema import ensure_site_message_template_
 from common.db.delivery_timeout_schema import ensure_delivery_timeout_index
 from common.db.scheduled_publish_rule_schema import ensure_scheduled_publish_rule_schema
 from common.db.payment_schema import ensure_payment_schema
+from common.db.fund_flow_schema import ensure_fund_flow_schema
+from common.db.login_session_schema import ensure_login_session_schema
 from common.db.item_query_indexes import ensure_item_query_indexes
 from common.db.api_keyword_schema import ensure_api_keyword_schema
 from common.db.user_role_dictionary import ensure_user_role_dictionary
@@ -544,6 +546,7 @@ class DatabaseInitializer:
                 email VARCHAR(255) NOT NULL UNIQUE COMMENT '邮箱',
                 phone VARCHAR(32) COMMENT '手机号',
                 password_hash VARCHAR(255) NOT NULL COMMENT '密码哈希',
+                login_session_version VARCHAR(64) NULL COMMENT '登录会话版本，退出登录后撤销旧令牌',
                 status ENUM('ACTIVE', 'INACTIVE', 'SUSPENDED', 'DELETED') DEFAULT 'ACTIVE' COMMENT '用户状态',
                 role ENUM('ADMIN', 'OPERATOR', 'MEMBER') DEFAULT 'MEMBER' COMMENT '用户角色',
                 account_limit INT DEFAULT NULL COMMENT '可添加账号数量',
@@ -1361,7 +1364,8 @@ class DatabaseInitializer:
             CREATE TABLE IF NOT EXISTS xy_fund_flows (
                 id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
                 user_id BIGINT NOT NULL COMMENT '用户ID',
-                type VARCHAR(32) NOT NULL COMMENT '流水类型：income-收入，expense-支出',
+                scene VARCHAR(64) DEFAULT NULL COMMENT '流水类型：资金变动触发场景字典值，历史未记录为空',
+                type VARCHAR(32) NOT NULL COMMENT '收支类型：income-收入，expense-支出，fee-手续费',
                 amount VARCHAR(32) NOT NULL COMMENT '发生额',
                 balance_before VARCHAR(32) NOT NULL COMMENT '发生前余额',
                 balance_after VARCHAR(32) NOT NULL COMMENT '发生后余额',
@@ -2346,6 +2350,14 @@ class DatabaseInitializer:
                 with suppress_db_warnings():
                     # 1. 创建所有表
                     await self.create_all_tables()
+
+                    # 认证统一依赖会话版本；缺列时禁止启动，不修改历史用户凭证。
+                    async with ddl_connection() as conn:
+                        await ensure_login_session_schema(conn)
+
+                    # 所有写流水服务依赖场景字段，只由 Backend-Web 补齐，保留历史记录。
+                    async with ddl_connection() as conn:
+                        await ensure_fund_flow_schema(conn)
 
                     # 安全配置按分组管理；只补字段、缺失配置和迁移分组，保留已有键值。
                     async with ddl_connection() as conn:
